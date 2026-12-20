@@ -1,70 +1,123 @@
-# SONIQ
+<p align="center">
+  <img src="public/branding/favicon.svg" width="72" alt="SONIQ symbol">
+</p>
 
-A frontend-only storefront for SONIQ, a premium audio brand. React, Vite, Tailwind CSS, GSAP, Motion and React Three Fiber.
+<h1 align="center">SONIQ</h1>
 
-## Run it
+<p align="center"><strong>Hear beyond ordinary.</strong></p>
 
-Node 20.19 or newer.
+<p align="center">
+  An immersive storefront for a premium audio brand, built around one real-time 3D headphone.<br>
+  Project 003 by <a href="https://www.instagram.com/harsh_design.studio/">Harsh Design Studio</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-09090B?logo=react&logoColor=00F5D4" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-8-09090B?logo=vite&logoColor=8B5CF6" alt="Vite 8">
+  <img src="https://img.shields.io/badge/Three.js-r187-09090B?logo=threedotjs&logoColor=F5F5F7" alt="Three.js r187">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-09090B?logo=tailwindcss&logoColor=00F5D4" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/GSAP-3-09090B?logo=gsap&logoColor=F5F5F7" alt="GSAP 3">
+</p>
+
+![SONIQ homepage with the X1 headphones inside the headline Feel every frequency](social-media/soniq/source/assets/hero.jpg)
+
+## Overview
+
+One headphone travels through the whole homepage. It turns as you scroll, moves in for close-ups, comes apart into its components and changes colour on request. Behind it is a complete shopping experience, from discovery to an order summary.
+
+The site is frontend only. There is no backend, database, API key or payment gateway to set up.
+
+| | |
+| --- | --- |
+| ![X1 separated into labelled parts](social-media/soniq/source/assets/anatomy.jpg) | ![3D configurator with X1 in Electric Violet](social-media/soniq/source/assets/configurator.jpg) |
+| **Exploded view.** Six assemblies, driven by scroll or by hand. | **Configurator.** Four colours, three finishes, two cushions and three lighting setups. |
+| ![Live frequency spectrum and equaliser](social-media/soniq/source/assets/sound.jpg) | ![SONIQ product collection with filters](social-media/soniq/source/assets/shop.jpg) |
+| **Sound.** A live spectrum and five-band equaliser over original audio. | **Shop.** Filters, search, comparison, wishlist, bag and checkout. |
+
+## Features
+
+- **Scroll-driven 3D story** that uses a single canvas for the whole homepage
+- **Procedural models** for all eight products, with no downloaded 3D files
+- **Interactive sound** made with the Web Audio API, which plays only when asked
+- **Noise cancellation, transparency and standard modes**, illustrated in picture and sound
+- **Full shopping flow** with the bag, wishlist and preferences saved on the device
+- **Responsive layouts** composed separately for phones and desktops
+- **Accessible by design**, with keyboard navigation, reduced motion and still images when WebGL is unavailable
+
+## Getting started
+
+You need [Node.js](https://nodejs.org/) 20.19 or later in the 20 series, or 22.12 and newer.
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # production build in dist/
-npm run preview   # serve the production build
-npm test          # pricing, search, filter, checkout and battery logic
+npm run dev
 ```
 
-There is no backend, database, API key or payment gateway. When you host `dist/`, send unknown paths to `index.html` so product links work on reload.
+Open [http://localhost:5173](http://localhost:5173).
 
-## Where things are
-
-| Path | Contents |
+| Command | What it does |
 | --- | --- |
-| `src/data/products.js` | The catalogue: names, prices (integer paise), colours, copy, image paths |
-| `src/data/specifications.js` | Every technical figure used on the site |
-| `src/data/brand.js` | Logo geometry, shared by the DOM, the 3D models and the SVG files |
-| `src/pages`, `src/sections` | Routes, and the homepage story in order |
-| `src/components` | Shared UI, product, shopping, navigation and animation components |
-| `src/three` | Models, materials, lighting, scenes and camera |
-| `src/store` | Zustand stores, saved to LocalStorage |
-| `src/utils/audio.js` | The Web Audio engine |
-| `public/images` | Rendered product stills and editorial scenes |
-| `scripts` | Tools that regenerate the logo files and product stills |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds for production into `dist/` |
+| `npm run preview` | Serves the production build |
+| `npm test` | Tests pricing, search, filters, checkout and battery figures |
+| `npm run render` | Renders the product images again from the 3D models; needs Google Chrome |
 
-## How the 3D works
+When you host `dist/`, send unknown paths to `index.html` so product links work on reload.
 
-- **Models are procedural.** `geometry.js` lofts and sweeps profiles into shells, cushions, yokes and bands. No GLB is downloaded, so there is nothing to compress or license.
-- **The homepage uses one canvas.** Each section lists poses in a `FRAMES` constant and `stage.js` blends between them from the scroll position. Other pages mount at most one viewer.
-- **Materials** belong to a role and a component, which is how colour, finish and part highlighting work without reloading anything.
-- **Lighting** is built from soft boxes in `ProductLighting.jsx`. No HDR files are used.
-- **Low-power devices** get fewer triangles, a lower pixel ratio and no post-processing. If the frame rate drops, effects switch off. Canvases stop drawing when off screen.
-- **Without WebGL** every 3D area falls back to a rendered still.
+## Built with
 
-## Product images
+| Area | Tools |
+| --- | --- |
+| Interface | React, React Router, Tailwind CSS, Lucide |
+| 3D | Three.js, React Three Fiber, Drei, Postprocessing |
+| Motion | GSAP ScrollTrigger, Motion, Lenis |
+| State | Zustand with LocalStorage |
+| Build | Vite |
 
-All stills are rendered from the same models:
+## Project structure
 
-```bash
-npm run render              # everything, a few minutes
-npm run render -- "air-"    # only files matching a pattern
+```text
+src/
+  pages/        One file per route
+  sections/     The homepage story, in order
+  components/   Shared interface, product, shopping and animation components
+  three/        Models, materials, lighting, scenes and camera
+  data/         Product catalogue, specifications, FAQ and logo geometry
+  store/        Bag, wishlist, configuration and preferences
+  utils/        Audio engine, pricing, search and checkout logic
+public/         Logos and rendered product images
+scripts/        Tools that regenerate the logos and product images
+social-media/   Instagram carousel and reel
 ```
 
-This needs Google Chrome installed. Run it after changing a model, a palette or the studio lighting. `node scripts/make-branding.mjs` rewrites the SVG logos after a change to `brand.js`.
+To change products or prices, edit `src/data/products.js`. Every page reads from it. Prices are stored in paise.
 
-## Assets and licences
+## How it works
 
-- Models, renders, textures, diagrams, logos and audio are original and generated by code in this repository.
-- Space Grotesk, Inter and IBM Plex Mono are self-hosted through Fontsource under the SIL Open Font License.
-- Icons are from Lucide (ISC). Social icons are drawn in `Footer.jsx`.
+- **Models** are lofted and swept from profiles in `src/three/geometry.js`.
+- **Homepage poses** live beside each section. `src/three/stage.js` blends between them from the scroll position, so jumping anywhere on the page lands correctly.
+- **Lighting** is built from soft boxes in code. No HDR files are used.
+- **Slower devices** get fewer triangles, a lower pixel ratio and no post-processing. Canvases stop drawing when they are off screen.
 
-## Known limits
+After changing a model or palette, run `npm run render` to refresh the images. Add a pattern to limit it, such as `npm run render -- "air-"`. After changing `src/data/brand.js`, run `node scripts/make-branding.mjs` to rewrite the logo files.
 
-- **Specifications** are authored for the collection. They are not measurements.
-- **Sound and noise cancellation** experiences are illustrations made with synthesised audio.
-- **Checkout** saves an order summary on the device. It takes no payment and sends nothing.
-- **The newsletter form** saves a preference on the device only.
-- **Social links** open each network's home page, because SONIQ has no accounts to point to. Update `SOCIAL` in `Footer.jsx`.
-- **Lifestyle photography** with people is not included. The editorial images are product renders.
-- **Open Graph image** paths are absolute to the site root. Some networks need a full URL, so set your domain in `index.html` before launch.
-- **Product metadata** is set in the browser. Crawlers that do not run JavaScript see the site-wide defaults.
-- React Three Fiber logs a `THREE.Clock` deprecation warning from inside the library. It has no effect on the site.
+## Campaign
+
+- [Instagram reel](social-media/soniq/reel): a 35-second film made with Remotion, using the same 3D model
+- [Instagram carousel](social-media/soniq/instagram-carousel): ten slides, with a caption and alternative text
+
+## Good to know
+
+- SONIQ is a fictional brand. Its specifications are authored for this project and are not measurements.
+- Sound and noise cancellation features are illustrations made with synthesised audio.
+- Checkout saves an order summary on the device. It takes no payment and sends nothing.
+- The newsletter form saves a preference on the device only.
+- The footer's social links open each network's home page. Update `SOCIAL` in `src/components/layout/Footer.jsx`.
+- Before launch, set the full address of the sharing image in `index.html`. Some networks do not accept relative paths.
+
+## Credits
+
+Designed and developed by **Harsh Gahankar**, [Harsh Design Studio](https://www.instagram.com/harsh_design.studio/).
+
+The logos, 3D models, product images and audio are original to this project. Space Grotesk, Inter and IBM Plex Mono are used under the SIL Open Font License. Icons are from [Lucide](https://lucide.dev/) under the ISC licence.
