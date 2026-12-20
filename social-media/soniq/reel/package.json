@@ -1,0 +1,29 @@
+{
+  "name": "soniq-reel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "capture": "node tools/capture.mjs",
+    "voice": "node tools/voice.mjs",
+    "sound": "node tools/score.mjs",
+    "proof": "node tools/render.mjs --proof",
+    "cover": "node tools/render.mjs --cover",
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "playwright-core": "1.66.1",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,52 @@
+INSTAGRAM CAPTION
+
+What does a website for sound look like?
+
+SONIQ is a premium audio store where the headphone is the interface. One 3D model travels through the whole homepage. It turns as you scroll, opens into six parts, and changes colour when you do.
+
+I designed the brand, modelled the product range in code and built the full frontend: an interactive configurator, a synthesised track with a live spectrum, listening modes you can see, and a shop that runs from discovery to checkout.
+
+Swipe to slide 5 to see what is inside the X1.
+
+Which colour would you pick: Obsidian Black, Arctic Silver, Electric Violet or Neon Cyan?
+
+Designed & Developed by Harsh Gahankar
+Harsh Design Studio · @Harsh_desgin_studio
+Follow for more digital design explorations.
+
+#SONIQ #HarshDesignStudio #WebDesign #CreativeDevelopment #ThreeJS #ReactJS #UIUXDesign #3DWeb #EcommerceDesign #ProductDesign
+
+PUBLISHING ORDER
+
+01_SONIQ_Cover.png
+02_SONIQ_Experience.png
+03_SONIQ_Homepage.png
+04_SONIQ_Interactive_3D.png
+05_SONIQ_Product_Anatomy.png
+06_SONIQ_Configurator.png
+07_SONIQ_Sound_Experience.png
+08_SONIQ_Shopping.png
+09_SONIQ_Design_System.png
+10_SONIQ_Final_Showcase.png
+
+ALTERNATIVE TEXT
+
+01  The words Feel every frequency behind black SONIQ X1 headphones lit in cyan and violet, with the homepage in a browser window.
+02  Beyond a website. An experience. The SONIQ homepage in a desktop browser, with the X1 headphones seen from the side behind it.
+03  Four tilted screens from the SONIQ homepage: the hero in front, with the product reveal, sound and noise cancellation sections around it.
+04  X1 headphones on a turntable guide with notes on rotate, zoom and camera controls, above front, side and close-up views.
+05  X1 separated into its parts, with labels for the headband, yoke, outer shell, housing, acoustic driver and ear cushions.
+06  Violet X1 headphones between silver and cyan pairs, above the 3D configurator and a list of four colours.
+07  A cyan and violet sound landscape above playback controls with Bass, Balanced and Clarity presets, and a view of waves around the headphones.
+08  The SONIQ shop and comparison table behind three phones showing product details, the shopping bag and checkout.
+09  A grid with the SONIQ wordmark and symbol, six brand colours, typefaces, buttons, icons, a product card, materials and the technology used.
+10  Beyond sound. Beyond ordinary. X1 headphones behind desktop and mobile versions of the site, with design credit to Harsh Gahankar.
+
+PRODUCTION NOTES
+
+Every screen is a capture of the finished SONIQ website and every product image is rendered from its own 3D models.
+Sound and noise cancellation visuals illustrate the site's interactions. They are not product measurements.
+Slide 7's controls and slide 9's interface samples are rebuilt from the site's own components so they stay editable.
+
+Editable file
+https://www.figma.com/design/37oSF8WCpAAE9XiYBR7PYy/Hackathon?node-id=218-1519
